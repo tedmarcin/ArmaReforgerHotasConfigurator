@@ -440,15 +440,42 @@ namespace ReforgerHotasConfig
                {
                    string inputSourceGUID = Guid.NewGuid().ToString("N").Substring(0, 16).ToUpper();
                    sb.AppendLine($"  Action {action.Name} {{");
-                   sb.AppendLine($"   InputSource InputSourceSum \"{inputSourceGUID}\" {{");
+                   sb.AppendLine($"   InputSource InputSourceSum \"{{{inputSourceGUID}}}\" {{");
                    sb.AppendLine($"    Sources {{");
                    
                    foreach(var binding in action.Bindings)
                    {
                         string valGUID = Guid.NewGuid().ToString("N").Substring(0, 16).ToUpper();
-                        sb.AppendLine($"     InputSourceValue \"{valGUID}\" {{");
+                        sb.AppendLine($"     InputSourceValue \"{{{valGUID}}}\" {{");
                         sb.AppendLine($"      FilterPreset \"{action.FilterPreset}\"");
                         sb.AppendLine($"      Input \"{binding}\"");
+
+                        // Logic ported from App.vue
+                        if (action.FilterPreset == "toggle")
+                        {
+                             sb.AppendLine($"      Filter InputFilterDown \"{{{Guid.NewGuid().ToString("N").Substring(0, 16).ToUpper()}}}\" {{");
+                             sb.AppendLine($"      }}");
+                        }
+                        else if (action.FilterPreset == "hold" && (action.Name.Contains("Engine") || action.Name.Contains("ADS")))
+                        {
+                             sb.AppendLine($"      Filter InputFilterHold \"{{{Guid.NewGuid().ToString("N").Substring(0, 16).ToUpper()}}}\" {{");
+                             if (action.Name.Contains("ADSHold"))
+                             {
+                                 sb.AppendLine($"       HoldDuration -1");
+                             }
+                             sb.AppendLine($"      }}");
+                        }
+                        else if (action.Name.Contains("Reset"))
+                        {
+                             sb.AppendLine($"      Filter InputFilterSingleClick \"{{{Guid.NewGuid().ToString("N").Substring(0, 16).ToUpper()}}}\" {{");
+                             sb.AppendLine($"      }}");
+                        }
+                        else if (action.Name.Contains("EngineStop"))
+                        {
+                             sb.AppendLine($"      Filter InputFilterHoldOnce \"{{{Guid.NewGuid().ToString("N").Substring(0, 16).ToUpper()}}}\" {{");
+                             sb.AppendLine($"      }}");
+                        }
+
                         sb.AppendLine($"     }}");
                    }
                    

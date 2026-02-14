@@ -23,6 +23,9 @@ The application will attempt to navigate directly to this folder after saving so
 ### Live Input Monitor
 Visualize your H.O.T.A.S. inputs in real-time to ensure your device is recognized and functioning correctly before binding.
 
+### Duplicate Highlighting 🎨
+The application automatically detects when multiple actions are bound to the same input. These groups are highlighted with unique colors, making it easy to see which actions share a binding.
+
 ## Usage
 
 1.  **Launch the Application:** Start the configurator.

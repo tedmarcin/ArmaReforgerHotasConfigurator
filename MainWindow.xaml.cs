@@ -248,6 +248,57 @@ namespace ReforgerHotasConfig
             actionToBind = null;
             BindingStatusText.Text = Localization.Instance.Get("DetailsBound", key);
             baselineState = null;
+            
+            UpdateBindingColors();
+        }
+        
+        private void UpdateBindingColors()
+        {
+            // Reset all first
+            foreach (var action in Actions)
+            {
+                action.BindingBackground = Brushes.Transparent;
+            }
+
+            // Find duplicates
+            var bindingGroups = Actions
+                .SelectMany(a => a.Bindings.Select(b => new { Action = a, Binding = b }))
+                .GroupBy(x => x.Binding)
+                .Where(g => g.Count() > 1)
+                .ToList();
+
+            if (bindingGroups.Count == 0) return;
+
+            // Assign colors
+            // Simple palette generator or hash-based
+            int colorIndex = 0;
+            var palette = new Brush[] {
+                new SolidColorBrush(Color.FromArgb(100, 255, 0, 0)),    // Red
+                new SolidColorBrush(Color.FromArgb(100, 0, 0, 255)),    // Blue
+                new SolidColorBrush(Color.FromArgb(100, 255, 165, 0)),  // Orange
+                new SolidColorBrush(Color.FromArgb(100, 128, 0, 128)),  // Purple
+                new SolidColorBrush(Color.FromArgb(100, 0, 128, 128)),  // Teal
+                new SolidColorBrush(Color.FromArgb(100, 165, 42, 42)),  // Brown
+                new SolidColorBrush(Color.FromArgb(100, 255, 20, 147)), // Pink
+                new SolidColorBrush(Color.FromArgb(100, 75, 0, 130)),   // Indigo
+                new SolidColorBrush(Color.FromArgb(100, 128, 128, 0)),  // Olive
+                new SolidColorBrush(Color.FromArgb(100, 46, 139, 87))   // SeaGreen
+            };
+
+            foreach (var group in bindingGroups)
+            {
+                var brush = palette[colorIndex % palette.Length];
+                colorIndex++;
+
+                foreach (var item in group)
+                {
+                    // If an action has multiple duplicate bindings, it might get overwritten, 
+                    // but usually we care about the fact it IS duplicated. 
+                    // Or we could have a gradient? Keep it simple: last duplicate color wins or mix?
+                    // Let's just assign the color of the duplicate group.
+                    item.Action.BindingBackground = brush;
+                }
+            }
         }
 
         private void BindAction_Click(object sender, RoutedEventArgs e)
@@ -280,6 +331,7 @@ namespace ReforgerHotasConfig
             {
                 action.Bindings.Clear();
                 action.BindingDisplay = "-";
+                UpdateBindingColors();
             }
         }
         
@@ -297,6 +349,7 @@ namespace ReforgerHotasConfig
                     string content = File.ReadAllText(ofd.FileName);
                     ParseConfig(content);
                     StatusText.Text = Localization.Instance.Get("FileLoaded", ofd.FileName);
+                    UpdateBindingColors();
                 }
                 catch (Exception ex)
                 {

@@ -14,6 +14,20 @@ namespace ReforgerHotasConfig
         
         public List<string> Bindings { get; set; } = new List<string>();
 
+        private System.Windows.Media.Brush _bindingBackground = System.Windows.Media.Brushes.Transparent;
+        public System.Windows.Media.Brush BindingBackground
+        {
+            get => _bindingBackground;
+            set
+            {
+                if (_bindingBackground != value)
+                {
+                    _bindingBackground = value;
+                    OnPropertyChanged(nameof(BindingBackground));
+                }
+            }
+        }
+
         private string _bindingDisplay = "-";
         public string BindingDisplay
         {

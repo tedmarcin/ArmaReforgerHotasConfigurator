@@ -165,7 +165,10 @@
                                 <GridViewColumn Header="{Binding Source={x:Static local:Localization.Instance}, Path=[ColBinding]}" Width="200">
                                     <GridViewColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding BindingDisplay}" FontWeight="Bold" Foreground="#4caf50"/>
+                                            <Border Background="{Binding BindingBackground}" CornerRadius="3" Padding="4,2">
+                                                <TextBlock Text="{Binding BindingDisplay}" FontWeight="Bold" Foreground="#4caf50" 
+                                                           VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                                            </Border>
                                         </DataTemplate>
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>

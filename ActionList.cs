@@ -53,7 +53,35 @@ namespace ReforgerHotasConfig {
              new ActionItem { Name = "WCS_Armament_CycleWeaponFireMode", FilterPreset = "click", DefaultHint = "Cycle weapon fire mode", Hardware = "button", Importance = "optional" },
              new ActionItem { Name = "WCS_Armament_ActivateLock", FilterPreset = "hold", DefaultHint = "Activate weapon lock", Hardware = "button", Importance = "optional" },
              new ActionItem { Name = "WCS_Armament_DeploySmoke", FilterPreset = "hold", DefaultHint = "Deploy smoke (countermeasure)", Hardware = "button", Importance = "optional" },
-             new ActionItem { Name = "WCS_Armament_RadarToggle", FilterPreset = "click", DefaultHint = "Toggle radar", Hardware = "button", Importance = "optional" }
+             new ActionItem { Name = "WCS_Armament_RadarToggle", FilterPreset = "click", DefaultHint = "Toggle radar", Hardware = "button", Importance = "optional" },
+             
+             // Missing Actions Added
+             new ActionItem { Name = "HelicopterLightsTaxiToggle", FilterPreset = "toggle", DefaultHint = "Taxi lights (ground operations)", Hardware = "switch", Importance = "optional" },
+             new ActionItem { Name = "HelicopterLightsLandingToggle", FilterPreset = "toggle", DefaultHint = "Landing lights (approach)", Hardware = "switch", Importance = "optional" },
+             new ActionItem { Name = "HelicopterFire", FilterPreset = "hold", DefaultHint = "Fire heli weapon", Hardware = "trigger", Importance = "important" },
+             
+             new ActionItem { Name = "CharacterNextFireMode", FilterPreset = "click", DefaultHint = "Change fire mode (single/burst/auto)", Hardware = "button", Importance = "important" },
+             new ActionItem { Name = "CharacterNextMuzzle", FilterPreset = "click", DefaultHint = "Switch muzzle attachment or barrel", Hardware = "button", Importance = "optional" },
+             
+             new ActionItem { Name = "TurretReload", FilterPreset = "click", DefaultHint = "Reload turret weapon", Hardware = "button", Importance = "important" },
+             new ActionItem { Name = "TurretNextWeapon", FilterPreset = "click", DefaultHint = "Cycle turret weapons", Hardware = "hat", Importance = "important" },
+             new ActionItem { Name = "TurretNextFireMode", FilterPreset = "click", DefaultHint = "Change turret fire mode", Hardware = "button", Importance = "optional" },
+             new ActionItem { Name = "TurretADS", FilterPreset = "click", DefaultHint = "Aim down sights (toggle)", Hardware = "button", Importance = "optional" },
+             new ActionItem { Name = "TurretADSHold", FilterPreset = "hold", DefaultHint = "Aim down sights (hold)", Hardware = "button", Importance = "optional" },
+             new ActionItem { Name = "TurretAimLeft", FilterPreset = "left", DefaultHint = "Fine aim left", Hardware = "stick", Importance = "optional" },
+             new ActionItem { Name = "TurretAimRight", FilterPreset = "right", DefaultHint = "Fine aim right", Hardware = "stick", Importance = "optional" },
+             new ActionItem { Name = "TurretWeaponNextRippleQuantity", FilterPreset = "click", DefaultHint = "Cycle weapon ripple quantity", Hardware = "button", Importance = "optional" },
+
+             new ActionItem { Name = "WeaponToggleSightsIllumination", FilterPreset = "click", DefaultHint = "Toggle reticle illumination", Hardware = "button", Importance = "optional" },
+             
+             new ActionItem { Name = "FreelookUp", FilterPreset = "up", DefaultHint = "Look up", Hardware = "hat", Importance = "optional" },
+             new ActionItem { Name = "FreelookDown", FilterPreset = "down", DefaultHint = "Look down", Hardware = "hat", Importance = "optional" },
+             new ActionItem { Name = "FreelookLeft", FilterPreset = "left", DefaultHint = "Look left", Hardware = "hat", Importance = "optional" },
+             new ActionItem { Name = "FreelookRight", FilterPreset = "right", DefaultHint = "Look right", Hardware = "hat", Importance = "optional" },
+             
+             new ActionItem { Name = "JumpOut", FilterPreset = "click", DefaultHint = "Emergency eject (dangerous!)", Hardware = "button", Importance = "optional" },
+             
+             new ActionItem { Name = "WCS_Armament_FireContinuousSmokeDispenser", FilterPreset = "hold", DefaultHint = "Fire continuous smoke dispenser", Hardware = "button", Importance = "optional" }
         };
     }
 }

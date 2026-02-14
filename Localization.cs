@@ -179,6 +179,16 @@ namespace ReforgerHotasConfig
                 ["Deutsch"] = ("Auto-Schwebeflug", "Automatische Stabilisierung"),
                 ["Polski"] = ("Auto-zawis", "Automatyczna stabilizacja zawisu")
             },
+            ["HelicopterLightsTaxiToggle"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Taxi Lights", "Taxi lights (ground operations)"),
+                ["Deutsch"] = ("Taxi-Lichter", "Lichter für Bodenoperationen"),
+                ["Polski"] = ("Światła kołowania", "Światła do kołowania")
+            },
+            ["HelicopterLightsLandingToggle"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Landing Lights", "Landing lights (approach)"),
+                ["Deutsch"] = ("Landelichter", "Lichter für den Landeanflug"),
+                ["Polski"] = ("Światła lądowania", "Światła do lądowania")
+            },
              ["HelicopterEngineStart"] = new Dictionary<string, (string, string)> {
                 ["English"] = ("Start Engine", "Start engine and rotors"),
                 ["Deutsch"] = ("Motor Starten", "Triebwerk und Rotoren starten"),
@@ -188,6 +198,11 @@ namespace ReforgerHotasConfig
                 ["English"] = ("Stop Engine", "Stop engine and rotors"),
                 ["Deutsch"] = ("Motor Stoppen", "Triebwerk und Rotoren stoppen"),
                 ["Polski"] = ("Wyłącz silnik", "Zatrzymaj silnik i wirniki")
+            },
+            ["HelicopterFire"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Fire Heli Weapon", "Fire heli weapon"),
+                ["Deutsch"] = ("Heli-Waffe abfeuern", "Helikopterbewaffnung abfeuern"),
+                ["Polski"] = ("Strzał z helikoptera", "Strzał z broni śmigłowca")
             },
             ["CharacterFire"] = new Dictionary<string, (string, string)> {
                 ["English"] = ("Fire Weapon", "Fire primary weapon"),
@@ -199,10 +214,45 @@ namespace ReforgerHotasConfig
                 ["Deutsch"] = ("Nächste Waffe", "Zur nächsten Waffe wechseln"),
                 ["Polski"] = ("Następna broń", "Przełącz na następną broń")
             },
+            ["CharacterNextFireMode"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Fire Mode", "Change fire mode (single/burst/auto)"),
+                ["Deutsch"] = ("Feuermodus", "Feuermodus wechseln"),
+                ["Polski"] = ("Tryb ognia", "Zmień tryb ognia")
+            },
+            ["CharacterNextMuzzle"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Switch Muzzle", "Switch muzzle attachment or barrel"),
+                ["Deutsch"] = ("Mündung wechseln", "Mündungsaufsatz oder Lauf wechseln"),
+                ["Polski"] = ("Zmień wylot", "Przełącz nasadkę lub lufę")
+            },
              ["TurretFire"] = new Dictionary<string, (string, string)> {
                 ["English"] = ("Turret Fire", "Fire turret weapon"),
                 ["Deutsch"] = ("Turm Feuern", "Turmwaffe abfeuern"),
                 ["Polski"] = ("Strzał z wieżyczki", "Strzał z broni pokładowej")
+            },
+             ["TurretReload"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Reload Turret", "Reload turret weapon"),
+                ["Deutsch"] = ("Turm Nachladen", "Turmwaffe nachladen"),
+                ["Polski"] = ("Przeładuj wieżyczkę", "Przeładuj broń pokładową")
+            },
+            ["TurretNextWeapon"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Cycle Turret Weapon", "Cycle turret weapons"),
+                ["Deutsch"] = ("Turmwaffe wechseln", "Durch Turmwaffen schalten"),
+                ["Polski"] = ("Zmień broń wieżyczki", "Przełącz broń pokładową")
+            },
+            ["TurretNextFireMode"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Turret Fire Mode", "Change turret fire mode"),
+                ["Deutsch"] = ("Turm-Feuermodus", "Feuermodus des Turms wechseln"),
+                ["Polski"] = ("Tryb ognia wieżyczki", "Zmień tryb ognia wieżyczki")
+            },
+            ["TurretADS"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("ADS (Toggle)", "Aim down sights (toggle)"),
+                ["Deutsch"] = ("Zielen (Umschalten)", "Visieransicht umschalten"),
+                ["Polski"] = ("Celowanie (Przełącz)", "Włącz/wyłącz przybliżenie")
+            },
+            ["TurretADSHold"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("ADS (Hold)", "Aim down sights (hold)"),
+                ["Deutsch"] = ("Zielen (Halten)", "Visieransicht halten"),
+                ["Polski"] = ("Celowanie (Przytrzymaj)", "Przytrzymaj przybliżenie")
             },
              ["TurretRotateLeft"] = new Dictionary<string, (string, string)> {
                 ["English"] = ("Turret Left", "Rotate turret left"),
@@ -224,10 +274,25 @@ namespace ReforgerHotasConfig
                 ["Deutsch"] = ("Turm Runter", "Turm nach unten richten"),
                 ["Polski"] = ("Wieżyczka w dół", "Opuść działo")
             },
+            ["TurretAimLeft"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Turret Aim Left", "Fine aim left"),
+                ["Deutsch"] = ("Feinzielen Links", "Feinjustierung nach links"),
+                ["Polski"] = ("Celowanie w lewo", "Precyzyjne celowanie w lewo")
+            },
+            ["TurretAimRight"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Turret Aim Right", "Fine aim right"),
+                ["Deutsch"] = ("Feinzielen Rechts", "Feinjustierung nach rechts"),
+                ["Polski"] = ("Celowanie w prawo", "Precyzyjne celowanie w prawo")
+            },
             ["VehicleFire"] = new Dictionary<string, (string, string)> {
                 ["English"] = ("Vehicle Fire", "Fire vehicle weapon"),
                 ["Deutsch"] = ("Fahrzeug Feuern", "Fahrzeugwaffe abfeuern"),
                 ["Polski"] = ("Strzał z pojazdu", "Strzał z broni pojazdu")
+            },
+            ["WeaponToggleSightsIllumination"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Sights Illumination", "Toggle reticle illumination"),
+                ["Deutsch"] = ("Absehenbeleuchtung", "Beleuchtung des Visiers umschalten"),
+                ["Polski"] = ("Podświetlenie celownika", "Włącz podświetlenie siatki")
             },
             ["WeaponSwitchOptics"] = new Dictionary<string, (string, string)> {
                 ["English"] = ("Switch Optics", "Change zoom/magnification"),
@@ -248,6 +313,26 @@ namespace ReforgerHotasConfig
                 ["English"] = ("Reset View", "Reset view to center"),
                 ["Deutsch"] = ("Blick zentrieren", "Ansicht zurücksetzen"),
                 ["Polski"] = ("Reset widoku", "Wycentruj widok")
+            },
+            ["FreelookUp"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Look Up", "Look up"),
+                ["Deutsch"] = ("Schau Hoch", "Nach oben schauen"),
+                ["Polski"] = ("Spójrz w górę", "Patrz w górę")
+            },
+            ["FreelookDown"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Look Down", "Look down"),
+                ["Deutsch"] = ("Schau Runter", "Nach unten schauen"),
+                ["Polski"] = ("Spójrz w dół", "Patrz w dół")
+            },
+            ["FreelookLeft"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Look Left", "Look left"),
+                ["Deutsch"] = ("Schau Links", "Nach links schauen"),
+                ["Polski"] = ("Spójrz w lewo", "Patrz w lewo")
+            },
+            ["FreelookRight"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Look Right", "Look right"),
+                ["Deutsch"] = ("Schau Rechts", "Nach rechts schauen"),
+                ["Polski"] = ("Spójrz w prawo", "Patrz w prawo")
             },
             ["VONDirectToggle"] = new Dictionary<string, (string, string)> {
                 ["English"] = ("Voice Chat", "Toggle voice chat"),
@@ -278,6 +363,11 @@ namespace ReforgerHotasConfig
                 ["English"] = ("Get Out", "Exit vehicle safely"),
                 ["Deutsch"] = ("Aussteigen", "Fahrzeug verlassen"),
                 ["Polski"] = ("Wysiądź", "Opuść pojazd")
+            },
+             ["JumpOut"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Eject", "Emergency eject (dangerous!)"),
+                ["Deutsch"] = ("Notausstieg", "Notausstieg (Gefährlich!)"),
+                ["Polski"] = ("Ewakuacja", "Katapultowanie (niebezpieczne!)")
             },
             
             // WCS
@@ -325,6 +415,16 @@ namespace ReforgerHotasConfig
                 ["English"] = ("Radar", "Toggle radar"),
                 ["Deutsch"] = ("Radar", "Radar umschalten"),
                 ["Polski"] = ("Radar", "Włącz radar")
+            },
+             ["WCS_Armament_FireContinuousSmokeDispenser"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Smoke Generator", "Fire continuous smoke dispenser"),
+                ["Deutsch"] = ("Rauchgenerator", "Kontinuierlicher Rauchgenerator"),
+                ["Polski"] = ("Generator dymu", "Ciągły generator dymu")
+            },
+            ["TurretWeaponNextRippleQuantity"] = new Dictionary<string, (string, string)> {
+                ["English"] = ("Ripple Quantity (WCS)", "Cycle weapon ripple quantity"),
+                ["Deutsch"] = ("Salvengröße (WCS)", "Anzahl der Schüsse pro Salve ändern"),
+                ["Polski"] = ("Ilość w salwie (WCS)", "Zmień ilość strzałów w salwie")
             }
         };
 

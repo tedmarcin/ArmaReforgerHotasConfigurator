@@ -32,7 +32,7 @@ namespace ReforgerHotasConfig
             {
                 ["Title"] = "Reforger HOTAS Configurator (Native)",
                 ["Subtitle"] = "Supports 128 Buttons & Full Axis Access",
-                ["DownloadConfig"] = "💾 Download Config File",
+                ["DownloadConfig"] = "💾 Save File",
                 ["LoadConfig"] = "📂 Load Config File",
                 ["RefreshDevices"] = "🔄 Refresh Devices",
                 ["LiveMonitor"] = "Live Input Monitor",
@@ -92,7 +92,7 @@ namespace ReforgerHotasConfig
             {
                 ["Title"] = "Reforger HOTAS Konfigurator (Natywny)",
                 ["Subtitle"] = "Obsługa 128 przycisków i wszystkich osi",
-                ["DownloadConfig"] = "💾 Pobierz plik konfiguracyjny",
+                ["DownloadConfig"] = "💾 Zapisz plik",
                 ["LoadConfig"] = "📂 Wczytaj plik konfiguracyjny",
                 ["RefreshDevices"] = "🔄 Odśwież urządzenia",
                 ["LiveMonitor"] = "Monitor wejścia na żywo",

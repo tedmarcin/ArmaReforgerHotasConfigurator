@@ -1,21 +1,53 @@
-# Arma Reforger H.O.T.A.S. Konfigurator
+# Arma Reforger H.O.T.A.S. Configurator
 
-Dieses Programm dient zur Konfiguration von H.O.T.A.S. (Hands On Throttle-And-Stick) Geräten für **Arma Reforger**.
+This application is designed to configure H.O.T.A.S. (Hands On Throttle-And-Stick) devices for **Arma Reforger**, providing a native interface for binding axes and buttons to game actions.
 
-## Funktionen
+## Features
 
-### Konfiguration Speichern
+### Save Configuration
 
-Wenn du im Programm auf **"Config speichern"** klickst, wird die Konfigurationsdatei automatisch in das entsprechende Verzeichnis von Arma Reforger exportiert.
+When you click **"Save File"**, the configuration file is automatically exported to the specific directory used by Arma Reforger for custom input configurations.
 
-Der Speicherort ist:
+**Save Location:**
 `%USERPROFILE%\Documents\My Games\ArmaReforger\profile\.save\settings\customInputConfigs`
 
-Das Programm versucht direkt zu diesem Pfad zu springen, um die Datei dort abzulegen.
+The application will attempt to navigate directly to this folder after saving so you can verify the file.
 
-## Nutzung
+### Live Input Monitor
+Visualize your H.O.T.A.S. inputs in real-time to ensure your device is recognized and functioning correctly before binding.
 
-1. Starte das Programm.
-2. Nimm deine gewünschten H.O.T.A.S. Einstellungen vor.
-3. Klicke auf **"Config speichern"**.
-4. Überprüfe, ob die Datei im oben genannten Verzeichnis angekommen ist.
+## Usage
+
+1.  **Launch the Application:** Start the configurator.
+2.  **Select Device:** Choose your H.O.T.A.S. device from the dropdown menu.
+3.  **Bind Actions:** 
+    - Select an action from the list (e.g., "Collective Increase").
+    - Click **"Bind"**.
+    - Move the corresponding control on your joystick or press the desired button.
+4.  **Save:** Click **"Save File"** to export your configuration to Arma Reforger.
+
+## Compilation / Build Instructions
+
+To build this project, you need the **.NET 10.0 SDK** (or newer preview version supporting .NET 10).
+
+### Requirements
+-   **.NET 10.0 SDK**
+-   Visual Studio 2022 (latest preview suggested) or VS Code with C# Dev Kit.
+
+### How to Build
+
+1.  Clone the repository:
+    ```bash
+    git clone https://github.com/tedmarcin/ArmaReforgerHotasConfigurator.git
+    cd ArmaReforgerHotasConfigurator
+    ```
+
+2.  Build the project using the .NET CLI:
+    ```bash
+    dotnet build
+    ```
+
+3.  Run the application:
+    ```bash
+    dotnet run
+    ```

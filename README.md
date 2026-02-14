@@ -1,5 +1,7 @@
 # Arma Reforger H.O.T.A.S. Configurator
 
+![App Screenshot](ArmaReforgerHotasConfigurator.png)
+
 This application is designed to configure H.O.T.A.S. (Hands On Throttle-And-Stick) devices for **Arma Reforger**, providing a native interface for binding axes and buttons to game actions.
 
 ## Features
@@ -51,3 +53,27 @@ To build this project, you need the **.NET 10.0 SDK** (or newer preview version 
     ```bash
     dotnet run
     ```
+
+### Create Standalone Release
+
+To create a single, standalone executable (.exe) that does not require the user to have .NET installed:
+
+1.  Run the included script:
+    ```cmd
+    publish.bat
+    ```
+    
+    *Or run the manual command:*
+    ```bash
+    dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
+    ```
+
+2.  The executable will be in the `release` folder (or check the output path).
+
+## License
+
+This project is licensed under the **GNU General Public License v3.0 (GPLv3)**. See the [LICENSE](LICENSE) file for details.
+
+## Credits
+
+Programmed with **Google Antigravity**.

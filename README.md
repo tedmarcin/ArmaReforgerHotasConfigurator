@@ -2,9 +2,14 @@
 
 ![App Screenshot](ArmaReforgerHotasConfigurator.png)
 
+> **[Download for Windows 10/11](https://github.com/tedmarcin/ArmaReforgerHotasConfigurator/releases/tag/ArmaReforgerHotasConfigurator)**
+
 This application is designed to configure H.O.T.A.S. (Hands On Throttle-And-Stick) devices for **Arma Reforger**, providing a native interface for binding axes and buttons to game actions.
 
 ## Features
+
+### Localization 🌍
+The application is fully localized and available in **English**, **German (Deutsch)**, and **Polish (Polski)**.
 
 ### Save Configuration
 
@@ -77,3 +82,8 @@ This project is licensed under the **GNU General Public License v3.0 (GPLv3)**. 
 ## Credits
 
 Programmed with **Google Antigravity**.
+
+---
+
+**Keywords / Tags:**
+Arma Reforger H.O.T.A.S. Configurator, Setup, X52 Pro, Joystick Configuration, Flight Stick, Helicopter Control, WCS, Localization.

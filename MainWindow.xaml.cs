@@ -221,8 +221,23 @@ namespace ReforgerHotasConfig
             {
                 if (currentPovs[i] != -1 && currentPovs[i] != baselinePovs[i])
                 {
-                     AssignBinding($"joystick0:pov{i}:{currentPovs[i]}"); 
-                     return;
+                     string direction = "";
+                     int val = currentPovs[i];
+                     if (val == 0) direction = "up";
+                     else if (val == 9000) direction = "right";
+                     else if (val == 18000) direction = "down";
+                     else if (val == 27000) direction = "left";
+                     
+                     if (!string.IsNullOrEmpty(direction))
+                     {
+                         // Arma format: joystick0:pov_up (for POV 0)
+                         // For other POVs (if any), we try generic format or assume POV 0 is primary.
+                         if (i == 0)
+                            AssignBinding($"joystick0:pov_{direction}"); 
+                         else
+                            AssignBinding($"joystick0:pov{i}_{direction}");
+                         return;
+                     }
                 }
             }
             
